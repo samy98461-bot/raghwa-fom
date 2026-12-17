@@ -227,7 +227,11 @@ return cv}
 function tagsCanvas(v,W){const k=W/384,items=[];v.rows.forEach(r=>{for(let i=0;i<r.c;i++)items.push(r.n)});const N=items.length,th=130*k;
 const cv=document.createElement("canvas");cv.width=W;cv.height=Math.ceil(N*th+20);const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,cv.height);x.fillStyle="#000";x.direction="rtl";x.textAlign="center";
 items.forEach((n,i)=>{const y=i*th;x.font="bold "+44*k+"px Arial,Tahoma,sans-serif";x.fillText(v.code?"كود "+v.code:(v.name||""),W/2,y+50*k);x.font="bold "+28*k+"px Arial,Tahoma,sans-serif";x.fillText(n+"  "+(i+1)+"/"+N,W/2,y+90*k);x.fillRect(6,y+th-14*k,W-12,2)});return cv}
-async function sendCv(cv){try{if($("pm").value==="rawbt"){const d=raster(cv);let t="";for(let i=0;i<d.length;i+=8000)t+=String.fromCharCode.apply(null,d.subarray(i,i+8000));location.href="rawbt:base64,"+btoa(t);say("اتبعت لتطبيق RawBT");return}if(!ch){say("اختار الطابعة...");await connect()}const data=raster(cv);for(let i=0;i<data.length;i+=100){const part=data.slice(i,i+100);if(ch.writeValueWithoutResponse)await ch.writeValueWithoutResponse(part);else await ch.writeValue(part);await new Promise(r=>setTimeout(r,20))}say("تم إرسال الطباعة للطابعة")}catch(e){ch=null;say("تعذرت الطباعة: "+e.message)}}
+function sendRawbt(cv){const d=raster(cv);let t="";for(let i=0;i<d.length;i+=8000)t+=String.fromCharCode.apply(null,d.subarray(i,i+8000));const b64=btoa(t);
+try{window.location.href="intent:base64,"+b64+"#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end"}catch(e){}
+setTimeout(function(){if(document.visibilityState==="visible"){try{window.location.href="rawbt:base64,"+b64}catch(e){}}},900);
+say("اتبعت لـ RawBT")}
+async function sendCv(cv){try{if($("pm").value==="rawbt"){sendRawbt(cv);return}if(!ch){say("اختار الطابعة...");await connect()}const data=raster(cv);for(let i=0;i<data.length;i+=100){const part=data.slice(i,i+100);if(ch.writeValueWithoutResponse)await ch.writeValueWithoutResponse(part);else await ch.writeValue(part);await new Promise(r=>setTimeout(r,20))}say("تم إرسال الطباعة للطابعة")}catch(e){ch=null;say("تعذرت الطباعة: "+e.message)}}
 function printInv(v){return sendCv(receipt(v,+$("pw").value))}
 function printTags(v){return sendCv(tagsCanvas(v,+$("pw").value))}
 
@@ -249,7 +253,7 @@ $("logod").onclick=()=>{try{localStorage.setItem("mg_logo","none")}catch(e){}set
 $("logor").onclick=()=>{try{localStorage.removeItem("mg_logo")}catch(e){}setLogo(defLogo())};
 $("shop").value=shop;$("h1").textContent=shop;
 $("shop").oninput=()=>{shop=$("shop").value.trim()||"رغوة وفوم";try{localStorage.setItem("mg_shop",shop)}catch(e){}$("h1").textContent=shop};
-const _rc=receipt;receipt=function(v,W){const c=_rc(v,W);if(!logoImg)return c;const k=W/384,sc=Math.min(110*k/logoImg.height,W*.7/logoImg.width),lw=logoImg.width*sc,lh2=logoImg.height*sc;
+const _rc=receipt;receipt=function(v,W){const c=_rc(v,W);if(!logoImg)return c;const k=W/384,sc=Math.min(190*k/logoImg.height,W*.88/logoImg.width),lw=logoImg.width*sc,lh2=logoImg.height*sc;
 const o=document.createElement("canvas");o.width=W;o.height=Math.ceil(c.height+lh2+10*k);const x=o.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,o.height);x.drawImage(logoImg,(W-lw)/2,4,lw,lh2);x.drawImage(c,0,lh2+10*k);return o};
 restore();fillPrices();calc();renderAll();
 document.querySelector('.tabs button').click();
