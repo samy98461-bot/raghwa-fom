@@ -253,7 +253,7 @@ $("logod").onclick=()=>{try{localStorage.setItem("mg_logo","none")}catch(e){}set
 $("logor").onclick=()=>{try{localStorage.removeItem("mg_logo")}catch(e){}setLogo(defLogo())};
 $("shop").value=shop;$("h1").textContent=shop;
 $("shop").oninput=()=>{shop=$("shop").value.trim()||"رغوة وفوم";try{localStorage.setItem("mg_shop",shop)}catch(e){}$("h1").textContent=shop};
-const _rc=receipt;receipt=function(v,W){const c=_rc(v,W);if(!logoImg)return c;const k=W/384,sc=Math.min(190*k/logoImg.height,W*.88/logoImg.width),lw=logoImg.width*sc,lh2=logoImg.height*sc;
+const _rc=receipt;receipt=function(v,W){const c=_rc(v,W);if(!logoImg)return c;const k=W/384,sc=Math.min(W/logoImg.width,(W*.55)/logoImg.height),lw=logoImg.width*sc,lh2=logoImg.height*sc;
 const o=document.createElement("canvas");o.width=W;o.height=Math.ceil(c.height+lh2+10*k);const x=o.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,o.height);x.drawImage(logoImg,(W-lw)/2,4,lw,lh2);x.drawImage(c,0,lh2+10*k);return o};
 restore();fillPrices();calc();renderAll();
 document.querySelector('.tabs button').click();
